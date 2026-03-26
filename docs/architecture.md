@@ -61,7 +61,7 @@ The default Percona Distribution for PostgreSQL configuration includes:
 
 * 3 PostgreSQL servers, one primary and two replicas.
 * 3 pgBouncer instances.
-* a pgBackRest repository host instance – a dedicated instance in your cluster that stores filesystem backups made with pgBackRest .
+* a pgBackRest repository host instance - a dedicated instance in your cluster that stores filesystem backups made with pgBackRest.
 * a PMM client instance - a monitoring and management tool for PostgreSQL that provides a way to monitor and manage your database. It runs as a sidecar container in the database Pods.
 
 ### Primary, replicas, and high availability
