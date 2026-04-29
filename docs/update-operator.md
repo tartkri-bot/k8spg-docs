@@ -59,10 +59,10 @@ When you upgrade to **3.0.0 or newer**, apply the new CRDs and roll out the new 
     
     Also, renaming upstream CRDs affects all database clusters managed by the Operator.
 
-The Operator uses detects if the legacy upstream CRDs are present. If they are present, the Operator:
+The Operator detects if the legacy upstream CRDs are present. If they are present, the Operator:
 
 * Finds child objects that belong to a legacy `PostgresCluster`. These child objects are: StatefulSets, Deployments, Services, Secrets, ConfigMaps, PVCs, ServiceAccounts, Endpoints, Roles, RoleBindings, Jobs, CronJobs, PodDisruptionBudgets, plus the optional cert-manager (Certificate, Issuer) and CSI snapshot (VolumeSnapshot).
-* Updates their `ownerReferences` to the new API group CRDs,
+* Updates their `ownerReferences` to the new API group CRDs.
 * Deletes the legacy parent CRDs **without** cascading deletes, so data and workloads are not removed by mistake.
 
 If there are **no** legacy upstream CRDs (for example on a new cluster), the Operator creates child objects with the new parent CRDs during the database cluster deployment.
